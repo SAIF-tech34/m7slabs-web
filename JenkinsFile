@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', credentialsId: 'deb23798-28e6-466e-a829-38ef4fff7704', url: 'https://git.m7slabs.com/m7slabs/m7slabs-web'
+                git branch: 'master', credentialsId: 'deb23798-28e6-466e-a829-38ef4fff7704', url: 'https://git.m7slabs.com/m7slabs/m7slabs-web'
             }
         }
 
