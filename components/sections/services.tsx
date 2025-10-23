@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
 import {
   Box,
@@ -80,7 +81,46 @@ export function ServicesSection() {
           description="Four integrated pillars keep your initiatives moving—from the experiences your customers depend on to the infrastructure and strategy that power them."
           align="center"
         />
-        <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+
+       <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+  {servicePillars.map((pillar) => {
+    const Icon = pillar.icon;
+
+    return (
+      <Card
+        key={pillar.id}
+        className="flex h-full flex-col justify-between rounded-3xl border border-[#D0E4F4] bg-gradient-to-br from-white via-white to-[#F4F7FF] p-8 text-left shadow-lg shadow-[#4DB4FE]/10 transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#4DB4FE]/20"
+      >
+        {/* Icon Section */}
+        <div className="flex items-center mb-6">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#E2F2FF] text-[#1C95DE] shadow-inner shadow-white/50">
+            <Icon className="h-6 w-6" aria-hidden />
+          </div>
+        </div>
+
+        {/* Text Section */}
+        <div>
+          <h3 className="text-lg font-semibold text-[#0D2E41] leading-snug">
+            {pillar.title}
+          </h3>
+          <p className="mt-2 text-sm font-medium text-[#2580B6] leading-relaxed">
+            {pillar.tagline}
+          </p>
+        </div>
+      </Card>
+    );
+  })}
+</div>
+       
+        <div className="mt-12 flex justify-center">
+          <ButtonLink href="/services">View all services</ButtonLink>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+ {/* <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
           {servicePillars.map((pillar) => {
             const Icon = pillar.icon;
 
@@ -112,11 +152,4 @@ export function ServicesSection() {
               </article>
             );
           })}
-        </div>
-        <div className="mt-12 flex justify-center">
-          <ButtonLink href="/services">View all services</ButtonLink>
-        </div>
-      </Container>
-    </section>
-  );
-}
+        </div> */}
