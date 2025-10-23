@@ -1,9 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils"; // optional: if you have a className merge util
 
-interface CardProps extends React.HTMLAttributes<HTMLDivElement> {}
-
-export function Card({ className, children, ...props }: CardProps) {
+export function Card({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
@@ -17,7 +15,7 @@ export function Card({ className, children, ...props }: CardProps) {
   );
 }
 
-export function CardHeader({ className, children, ...props }: CardProps) {
+export function CardHeader({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div className={cn("p-8", className)} {...props}>
       {children}
@@ -25,7 +23,7 @@ export function CardHeader({ className, children, ...props }: CardProps) {
   );
 }
 
-export function CardContent({ className, children, ...props }: CardProps) {
+export function CardContent({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div className={cn("px-8 pb-8", className)} {...props}>
       {children}
