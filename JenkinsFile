@@ -1,9 +1,7 @@
 pipeline {
     agent any
 
-     environment {
-    NODE_OPTIONS = "--max_old_space_size=2560"
-  }
+     
 
     stages {
         stage('Checkout') {
@@ -28,6 +26,8 @@ pipeline {
         stage('Deploy') {
             steps {
                 echo 'Deploy step will go here'
+                export NODE_OPTIONS="--max-old-space-size=4096"
+                 npm run build
             }
         }
     }
