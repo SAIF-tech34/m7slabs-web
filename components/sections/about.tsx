@@ -1,5 +1,7 @@
+"use client";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Container } from "@/components/ui/container";
+import { useStaggerChildrenOnScroll } from "@/lib/gsap";
 
 const differentiators = [
   {
@@ -20,6 +22,7 @@ const differentiators = [
 ];
 
 export function AboutSection() {
+  const listRef = useStaggerChildrenOnScroll({ once: true });
   return (
     <section className="relative bg-[#F8FAFC]" id="about">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-white via-transparent" />
@@ -29,17 +32,18 @@ export function AboutSection() {
           title="A partner that ships and supports mission-critical software"
           description="We are an IT company built for teams that need velocity without compromising on stability. Our engineers bring experience from regulated industries, SaaS platforms, and enterprise modernization programs."
         />
-        <div className="mt-12 space-y-8 lg:mt-0">
+        <div ref={listRef as any} className="mt-12 space-y-8 lg:mt-0">
           {differentiators.map((item) => (
             <div
               key={item.title}
+              data-animate
               className="rounded-3xl border border-[#D0E4F4]/80 bg-white/90 p-6 shadow-lg shadow-[#4DB4FE]/10 backdrop-blur transition-shadow duration-300 hover:shadow-2xl hover:shadow-[#4DB4FE]/20"
             >
               <h3 className="text-lg font-semibold text-[#0D2E41]">{item.title}</h3>
               <p className="mt-3 text-sm text-[#1E5579]">{item.description}</p>
             </div>
           ))}
-          <div className="rounded-3xl border border-dashed border-[#1C95DE] bg-white/90 p-6 text-sm text-[#1E5579] shadow-lg shadow-[#1C95DE]/10">
+          <div data-animate className="rounded-3xl border border-dashed border-[#1C95DE] bg-white/90 p-6 text-sm text-[#1E5579] shadow-lg shadow-[#1C95DE]/10">
             <strong className="font-semibold text-[#0D2E41]">Service catalog:</strong>
             <p className="mt-3">
               Custom software dev, desktop apps, DevOps, e-commerce, mobile and web development, maintenance, server & system administration, hosting, AI/ML, data indexing & management, IoT, and ongoing support.

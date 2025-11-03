@@ -1,6 +1,8 @@
+"use client";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { technologyStack } from "@/data/technologies";
+import { useStaggerChildrenOnScroll } from "@/lib/gsap";
 import {
   Brain,
   Cloud,
@@ -21,6 +23,7 @@ const iconMap: Record<(typeof technologyStack)[number]["icon"], LucideIcon> = {
 };
 
 export function TechnologiesSection() {
+  const gridRef = useStaggerChildrenOnScroll({ once: true });
   return (
     <section className="bg-white" id="tech">
       <Container className="py-24">
@@ -30,12 +33,13 @@ export function TechnologiesSection() {
           description="We match the right technologies to your context—prioritizing maintainability, performance, and team familiarity."
           align="center"
         />
-        <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={gridRef as any} className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {technologyStack.map((group) => {
             const Icon = iconMap[group.icon];
             return (
               <div
                 key={group.category}
+                data-animate
                 className="group flex h-full flex-col gap-5 rounded-3xl border border-[#D0E4F4]/80 bg-gradient-to-br from-white via-white to-[#F4F8FF] p-8 shadow-sm shadow-[#4DB4FE]/10 transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#4DB4FE]/20"
               >
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E2F2FF] text-[#1C95DE] shadow-inner shadow-white/40">

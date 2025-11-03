@@ -1,7 +1,9 @@
+"use client";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Card } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
+import { useStaggerChildrenOnScroll } from "@/lib/gsap";
 import {
   Box,
   CloudCog,
@@ -72,6 +74,7 @@ const servicePillars: ServicePillar[] = [
 ];
 
 export function ServicesSection() {
+  const gridRef = useStaggerChildrenOnScroll({ once: true });
   return (
     <section className="bg-white" id="services">
       <Container className="py-24">
@@ -82,13 +85,14 @@ export function ServicesSection() {
           align="center"
         />
 
-       <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+       <div ref={gridRef as any} className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
   {servicePillars.map((pillar) => {
     const Icon = pillar.icon;
 
     return (
       <Card
         key={pillar.id}
+        data-animate
         className="flex h-full flex-col justify-between rounded-3xl border border-[#D0E4F4] bg-gradient-to-br from-white via-white to-[#F4F7FF] p-8 text-left shadow-lg shadow-[#4DB4FE]/10 transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#4DB4FE]/20"
       >
         {/* Icon Section */}
