@@ -5,7 +5,7 @@ export function Card({ className, children, ...props }: React.HTMLAttributes<HTM
   return (
     <div
       className={cn(
-        "rounded-3xl border border-[#D0E4F4] bg-gradient-to-br from-white via-white to-[#F4F7FF] shadow-lg shadow-[#4DB4FE]/10 transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#4DB4FE]/20",
+        "rounded-3xl border border-[var(--color-border)] bg-[linear-gradient(135deg,var(--color-surface),var(--surface-soft))] shadow-lg shadow-[rgba(77,180,254,0.12)] transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[rgba(77,180,254,0.2)]",
         className
       )}
       {...props}
