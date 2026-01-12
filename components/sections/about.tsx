@@ -21,8 +21,8 @@ const differentiators = [
 
 export function AboutSection() {
   return (
-    <section className="relative bg-[#F8FAFC]" id="about">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-white via-transparent" />
+    <section className="relative bg-[var(--color-background)]" id="about">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[color:var(--color-surface)] via-transparent" />
       <Container className="relative gap-16 py-24 lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-start">
         <SectionHeading
           eyebrow="Why M7S Labs"
@@ -33,14 +33,14 @@ export function AboutSection() {
           {differentiators.map((item) => (
             <div
               key={item.title}
-              className="rounded-3xl border border-[#D0E4F4]/80 bg-white/90 p-6 shadow-lg shadow-[#4DB4FE]/10 backdrop-blur transition-shadow duration-300 hover:shadow-2xl hover:shadow-[#4DB4FE]/20"
+              className="rounded-3xl border border-[var(--color-border)]/80 bg-[var(--color-surface)]/90 p-6 shadow-lg shadow-[rgba(77,180,254,0.12)] backdrop-blur transition-shadow duration-300 hover:shadow-2xl hover:shadow-[rgba(77,180,254,0.2)]"
             >
-              <h3 className="text-lg font-semibold text-[#0D2E41]">{item.title}</h3>
-              <p className="mt-3 text-sm text-[#1E5579]">{item.description}</p>
+              <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">{item.title}</h3>
+              <p className="mt-3 text-sm text-[var(--color-text-secondary)]">{item.description}</p>
             </div>
           ))}
-          <div className="rounded-3xl border border-dashed border-[#1C95DE] bg-white/90 p-6 text-sm text-[#1E5579] shadow-lg shadow-[#1C95DE]/10">
-            <strong className="font-semibold text-[#0D2E41]">Service catalog:</strong>
+          <div className="rounded-3xl border border-dashed border-[var(--color-primary-dark)] bg-[var(--color-surface)]/90 p-6 text-sm text-[var(--color-text-secondary)] shadow-lg shadow-[rgba(28,149,222,0.12)]">
+            <strong className="font-semibold text-[var(--color-text-primary)]">Service catalog:</strong>
             <p className="mt-3">
               Custom software dev, desktop apps, DevOps, e-commerce, mobile and web development, maintenance, server & system administration, hosting, AI/ML, data indexing & management, IoT, and ongoing support.
             </p>

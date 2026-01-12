@@ -17,7 +17,7 @@ const iconMap: Record<(typeof serviceClusters)[number]["icon"], LucideIcon> = {
 
 export default function ServicesPage() {
   return (
-    <div className="bg-[#F5F9FD]">
+    <div className="bg-[var(--color-background)]">
       <Container className="py-24">
         <SectionHeading
           eyebrow="Our Services"
@@ -35,30 +35,30 @@ export default function ServicesPage() {
             return (
               <section
                 key={cluster.id}
-                className="rounded-[36px] border border-[#D0E4F4] bg-white p-10 shadow-xl shadow-[#4DB4FE]/10"
+                className="rounded-[36px] border border-[var(--color-border)] bg-[var(--color-surface)] p-10 shadow-xl shadow-[rgba(77,180,254,0.12)]"
               >
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                   <div className="flex items-start gap-5">
-                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E2F2FF] text-[#1C95DE] shadow-inner shadow-white/50">
+                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--surface-accent)] text-[var(--color-primary-dark)] shadow-inner shadow-[color-mix(in_srgb,var(--color-background)_40%,transparent)]">
                       <Icon className="h-8 w-8" aria-hidden />
                     </span>
                     <div className="space-y-2">
-                      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#2580B6]">
+                      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-accent-dark)]">
                         {cluster.label.split(" ")[0]}
                       </p>
-                      <h2 className="text-2xl font-semibold text-[#0D2E41]">
+                      <h2 className="text-2xl font-semibold text-[var(--color-text-primary)]">
                         {cluster.label}
                       </h2>
-                      <p className="max-w-2xl text-sm text-[#1E5579]">
+                      <p className="max-w-2xl text-sm text-[var(--color-text-secondary)]">
                         {cluster.summary}
                       </p>
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-3 text-xs font-semibold text-[#1C95DE]">
+                  <div className="flex flex-wrap gap-3 text-xs font-semibold text-[var(--color-primary-dark)]">
                     {includedServices.map((service) => (
                       <span
                         key={service.id}
-                        className="rounded-full bg-[#E2F2FF] px-3 py-2"
+                        className="rounded-full bg-[var(--surface-accent)] px-3 py-2"
                       >
                         {service.name}
                       </span>
@@ -67,16 +67,16 @@ export default function ServicesPage() {
                 </div>
                 <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#2580B6]">
+                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-accent-dark)]">
                       How we create value
                     </p>
-                    <ul className="mt-4 space-y-3 text-sm text-[#1E5579]">
+                    <ul className="mt-4 space-y-3 text-sm text-[var(--color-text-secondary)]">
                       {cluster.highlights.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start gap-3 rounded-xl border border-[#D0E4F4] bg-[#F8FAFC] px-4 py-3"
+                          className="flex items-start gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] px-4 py-3"
                         >
-                          <span className="mt-2 h-2 w-2 rounded-full bg-[#4DB4FE]" aria-hidden />
+                          <span className="mt-2 h-2 w-2 rounded-full bg-[var(--color-primary)]" aria-hidden />
                           <span>{point}</span>
                         </li>
                       ))}
@@ -86,18 +86,18 @@ export default function ServicesPage() {
                     {includedServices.map((service) => (
                       <article
                         key={service.id}
-                        className="rounded-2xl border border-[#D0E4F4] bg-white p-6 shadow-sm shadow-[#4DB4FE]/10"
+                        className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm shadow-[rgba(77,180,254,0.12)]"
                       >
-                        <h3 className="text-lg font-semibold text-[#0D2E41]">
+                        <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">
                           {service.name}
                         </h3>
-                        <p className="mt-3 text-sm text-[#1E5579]">
+                        <p className="mt-3 text-sm text-[var(--color-text-secondary)]">
                           {service.summary}
                         </p>
-                        <ul className="mt-4 space-y-2 text-sm text-[#1E5579]">
+                        <ul className="mt-4 space-y-2 text-sm text-[var(--color-text-secondary)]">
                           {service.deliverables.map((deliverable) => (
                             <li key={deliverable} className="flex gap-2">
-                              <span className="mt-1 h-1.5 w-1.5 rounded-full bg-[#4DB4FE]" aria-hidden />
+                              <span className="mt-1 h-1.5 w-1.5 rounded-full bg-[var(--color-primary)]" aria-hidden />
                               <span>{deliverable}</span>
                             </li>
                           ))}
@@ -111,7 +111,7 @@ export default function ServicesPage() {
           })}
         </div>
         <div className="mt-20 flex flex-col items-center gap-4 text-center">
-          <p className="text-sm text-[#1E5579]">
+          <p className="text-sm text-[var(--color-text-secondary)]">
             Have a project in mind? Let’s scope the roadmap together and stand up a dedicated squad.
           </p>
           <ButtonLink href="/#contact">Start a project</ButtonLink>

@@ -20,11 +20,11 @@ const baseStyles =
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#4DB4FE] text-[#0D2E41] hover:bg-[#1C95DE] hover:text-white focus-visible:outline-[#1C95DE]",
+    "bg-[var(--color-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-primary-dark)] hover:text-[var(--color-text-contrast)] focus-visible:outline-[var(--color-primary-dark)]",
   secondary:
-    "border border-[#1C95DE] text-[#1C95DE] hover:bg-[#1C95DE] hover:text-white focus-visible:outline-[#1C95DE]",
+    "border border-[var(--color-primary-dark)] text-[var(--color-primary-dark)] hover:bg-[var(--color-primary-dark)] hover:text-[var(--color-text-contrast)] focus-visible:outline-[var(--color-primary-dark)]",
   ghost:
-    "text-[#1C95DE] hover:text-[#0D2E41] focus-visible:outline-[#1C95DE]",
+    "text-[var(--color-primary-dark)] hover:text-[var(--color-text-primary)] focus-visible:outline-[var(--color-primary-dark)]",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(

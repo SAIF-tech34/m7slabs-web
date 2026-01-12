@@ -15,6 +15,7 @@ type ThemeState = {
 const applyTheme = (theme: Theme) => {
   if (typeof document !== "undefined") {
     document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.colorScheme = theme;
   }
 };
 

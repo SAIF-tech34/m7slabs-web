@@ -5,6 +5,19 @@ import { Footer } from "@/components/layout/footer";
 import { ThemeInitializer } from "@/components/theme/theme-initializer";
 import "./globals.css";
 
+const themeScript = `(() => {
+  try {
+    const stored = window.localStorage.getItem("theme");
+    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const theme = stored === "light" || stored === "dark" ? stored : systemPrefersDark ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  } catch (error) {
+    document.documentElement.dataset.theme = "light";
+    document.documentElement.style.colorScheme = "light";
+  }
+})();`;
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -52,10 +65,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#F8FAFC] text-[#0D2E41]`}
-      >
+    <html lang="en" data-theme="light" suppressHydrationWarning>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <ThemeInitializer />
         <div className="flex min-h-screen flex-col">
           <Navbar />

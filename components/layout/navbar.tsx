@@ -19,15 +19,15 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#E2E8F0] bg-[#F8FAFC]/95 shadow-sm backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-background)]/95 shadow-sm backdrop-blur">
       <Container className="flex items-center justify-between py-4">
         <Link href="/" className="flex items-center gap-3">
           <Image src="/Logo.svg" alt="M7S Labs" width={48} height={35} priority />
-          <span className="text-lg font-semibold text-[#0D2E41]">M7S Labs</span>
+          <span className="text-lg font-semibold text-[var(--color-text-primary)]">M7S Labs</span>
         </Link>
-        <nav className="hidden items-center gap-8 text-sm font-medium text-[#1E5579] md:flex">
+        <nav className="hidden items-center gap-8 text-sm font-medium text-[var(--color-text-secondary)] md:flex">
           {navigation.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:text-[#0D2E41]">
+            <Link key={item.href} href={item.href} className="hover:text-[var(--color-text-primary)]">
               {item.label}
             </Link>
           ))}
@@ -39,7 +39,7 @@ export function Navbar() {
           </ButtonLink>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D0E4F4] bg-white text-[#0D2E41] shadow-sm md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] shadow-sm md:hidden"
             onClick={() => setOpen((prev) => !prev)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -62,14 +62,14 @@ export function Navbar() {
       {open ? (
         <div
           id="mobile-menu"
-          className="border-t border-[#E2E8F0] bg-white/95 shadow-lg backdrop-blur md:hidden"
+          className="border-t border-[var(--color-border)] bg-[var(--color-surface)]/95 shadow-lg backdrop-blur md:hidden"
         >
           <Container className="flex flex-col gap-4 py-6">
             {navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm font-semibold text-[#0D2E41]"
+                className="text-sm font-semibold text-[var(--color-text-primary)]"
                 onClick={() => setOpen(false)}
               >
                 {item.label}

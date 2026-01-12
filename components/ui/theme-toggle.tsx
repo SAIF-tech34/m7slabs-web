@@ -23,7 +23,7 @@ export function ThemeToggle() {
       disabled={!hydrated}
       className="gap-2 text-sm"
     >
-      <span className="inline-block h-2 w-2 rounded-full bg-[#4DB4FE]" aria-hidden />
+      <span className="inline-block h-2 w-2 rounded-full bg-[var(--color-primary)]" aria-hidden />
       {theme === "light" ? "Light" : "Dark"}
     </Button>
   );
